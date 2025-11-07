@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regístrate como Entrenador Pokémon</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9d423, #ff4e50);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+    padding: 30px 40px;
+    width: 400px;
+    text-align: center;
+  }
+  h1 {
+    color: #ff4e50;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .pokemon-img {
+    width: 90px;
+    margin: 10px;
+  }
+  .pokeball {
+    width: 60px;
+    margin: 5px;
+  }
+  .field {
+    margin: 12px 0;
+    text-align: left;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    transition: 0.2s;
+  }
+  input:focus {
+    outline: none;
+    border-color: #ff4e50;
+    box-shadow: 0 0 5px #ff4e50;
+  }
+  button {
+    background-color: #ff4e50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #d63b3d;
+  }
+  .success {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu" class="pokemon-img">
+  <h1>⚡ Regístrate como Entrenador Pokémon ⚡</h1>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Poké_Ball_icon.svg" alt="Pokebola" class="pokeball">
+
+  <p>Completa tu registro para unirte a la aventura Pokémon.</p>
+
+  <form id="dataForm">
+    <div class="field">
+      <label>Nombre del entrenador:</label>
+      <input type="text" id="nombre" required>
+    </div>
+    <div class="field">
+      <label>Edad:</label>
+      <input type="number" id="edad" min="0" max="99" maxlength="2" required>
+    </div>
+    <div class="field">
+      <label>Teléfono:</label>
+      <input type="number" id="telefono" required maxlength="10">
+    </div>
+    <div class="field">
+      <label>Correo electrónico:</label>
+      <input type="email" id="correo" required>
+    </div>
+    <div class="field">
+      <label>Contraseña:</label>
+      <input type="password" id="clave" required>
+    </div>
+
+    <button type="submit">Enviar (Simulado)</button>
+    <p class="success" id="mensajeExito"></p>
+  </form>
+</div>
+
+<script>
+  // Limitar longitud del número de teléfono
+  const telefonoInput = document.getElementById("telefono");
+  telefonoInput.addEventListener("input", function() {
+    if (this.value.length > 10) {
+      this.value = this.value.slice(0, 10);
+    }
+  });
+
+  // Limitar longitud de edad a 2 dígitos
+  const edadInput = document.getElementById("edad");
+  edadInput.addEventListener("input", function() {
+    if (this.value.length > 2) {
+      this.value = this.value.slice(0, 2);
+    }
+  });
+
+  document.getElementById("dataForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const edad = parseInt(document.getElementById("edad").value);
+    const telefono = document.getElementById("telefono").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const clave = document.getElementById("clave").value.trim();
+
+    // Validación de edad
+    if (isNaN(edad) || edad < 18) {
+      alert("⚠️ Solo entrenadores mayores de 18 años pueden registrarse.");
+      return;
+    }
+
+    // Validación de teléfono
+    if (telefono.length !== 10) {
+      alert("📱 El número de teléfono debe tener exactamente 10 dígitos.");
+      return;
+    }
+
+    // Mostrar los tipos de datos en consola
+    console.log("Datos capturados:");
+    console.log("Nombre:", nombre, "->", typeof nombre);
+    console.log("Edad:", edad, "->", typeof edad);
+    console.log("Teléfono:", telefono, "->", typeof telefono);
+    console.log("Correo:", correo, "->", typeof correo);
+    console.log("Contraseña:", clave, "->", typeof clave);
+
+    document.getElementById("mensajeExito").textContent =
+      "✅ ¡Registro completado exitosamente! Bienvenido al mundo Pokémon 🧢";
+  });
+</script>
+
+</body>
+</html>
